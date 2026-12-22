@@ -21,7 +21,7 @@ python -m unittest discover -s tests -v
 
 ## Deploy
 
-The app is configured for DigitalOcean App Platform in `.do/app.yaml`. It uses a Python web service on port 8080, a managed PostgreSQL dev database, and a `/health` health check. Deploy through App Platform using the GitHub source or:
+The app is configured for DigitalOcean App Platform in `.do/app.yaml`. It uses a Python web service on port 8080, a managed PostgreSQL dev database, and a `/health` health check. Deploy through App Platform using the GitHub source after authorizing DigitalOcean to access this repository, or use the included Dockerfile with a DigitalOcean Container Registry image.
 
 ```sh
 doctl apps create --spec .do/app.yaml

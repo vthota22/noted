@@ -1,0 +1,24 @@
+name: noted-notes
+region: nyc
+services:
+  - name: web
+    image:
+      registry_type: DOCR
+      registry: thota
+      repository: noted
+      tag: latest
+    run_command: /bin/sh /app/start.sh
+    http_port: 8080
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    health_check:
+      http_path: /health
+    envs:
+      - key: DATABASE_URL
+        value: ${db.DATABASE_URL}
+        scope: RUN_AND_BUILD_TIME
+databases:
+  - name: db
+    engine: PG
+    production: false
+    version: "16"
