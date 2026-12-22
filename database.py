@@ -39,18 +39,12 @@ class Database:
     def __init__(self, db, postgres):
         self.db = db
         self.postgres = postgres
-        self.placeholder = "%s" if postgres else "?"
 
     def execute(self, query, params=()):
-        if not self.postgres:
-            query = ""
-            for index, character in enumerate(query_text):
-                if character == "%" and index % 2 == 0:
-                    query += "?"
-                elif character == "%" and index % 2 == 1:
-                    continue
-                else:
-                    query += character
+        if self.postgres:
+            query = query.replace("ESCAPE '%'", "ESCAPE '%%'")
+        else:
+            query = query.replace("%s", "?")
         return self.db.execute(query, params)
 
     def initialize(self):
@@ -103,23 +97,26 @@ class Database:
 
     def create_note(self, title, content, rank, color):
         now = datetime.now(timezone.utc)
+        timestamp = now if self.postgres else now.isoformat()
         cursor = self.execute(
             """
             INSERT INTO notes (title, content, rank, color, created_at, updated_at)
             VALUES (%s, %s, %s, %s, %s, %s) RETURNING id
             """,
-            (title, content, rank, color, now, now),
+            (title, content, rank, color, timestamp, timestamp),
         )
         return self.get_note(cursor.fetchone()["id"])
 
     def update_note(self, note_id, title, content, rank, color):
+        now = datetime.now(timezone.utc)
+        timestamp = now if self.postgres else now.isoformat()
         cursor = self.execute(
             """
             UPDATE notes
             SET title = %s, content = %s, rank = %s, color = %s, updated_at = %s
             WHERE id = %s
             """,
-            (title, content, rank, color, datetime.now(timezone.utc), note_id),
+            (title, content, rank, color, timestamp, note_id),
         )
         if cursor.rowcount == 0:
             return None

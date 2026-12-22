@@ -6,12 +6,15 @@ os.environ.pop("DATABASE_URL", None)
 os.environ["DATABASE_PATH"] = os.path.join(tempfile.mkdtemp(), "test.db")
 
 from app import create_app
+from database import connection
 
 
 class NotesTestCase(unittest.TestCase):
     def setUp(self):
         self.app = create_app({"TESTING": True})
         self.client = self.app.test_client()
+        with connection() as db:
+            db.execute("DELETE FROM notes")
 
     def create_note(self, **overrides):
         payload = {"title": "A useful thought", "content": "Remember to follow up.", "rank": 4, "color": "sage"}
