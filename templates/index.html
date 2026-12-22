@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="A quiet home for your ideas. Write notes, rank what matters, and find your focus with Noted.">
+  <title>Noted — Make room for good ideas.</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="icon-sort" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l3.5-.7L20 6.7a1.4 1.4 0 0 0 0-2l-.7-.7a1.4 1.4 0 0 0-2 0L4.7 16.5 4 20Z"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 3c0 5-4 9-9 9 5 0 9 4 9 9 0-5 4-9 9-9-5 0-9-4-9-9Z"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Noted home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>noted<span class="brand-period">.</span></span>
+    </a>
+    <span class="header-caption">A little space for what matters.</span>
+    <span class="save-status"><span class="status-dot"></span> All synced</span>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow"><span></span> YOUR PERSONAL CORNER</div>
+      <h1 id="page-title">Make room for<br><em>good ideas.</em></h1>
+      <p class="intro-copy">Capture the thought. Give it a little rank.<br>Let the important things find their way to the top.</p>
+      <div class="intro-doodle" aria-hidden="true">
+        <span>wonder. write. remember.</span>
+        <svg viewBox="0 0 140 60"><path d="M4 9c20-10 57-7 61 10s-14 35-31 26S34 12 66 5s46 17 71 7M129 5l8 7-7 8"/></svg>
+      </div>
+    </section>
+
+    <section class="composer-section" aria-label="Create a new note">
+      <form id="note-form" class="note-composer">
+        <div class="composer-topline">
+          <label for="note-title" id="form-heading"><span class="little-star">✳</span> What's on your mind?</label>
+          <button id="cancel-edit" class="text-button" type="button" hidden>Cancel editing</button>
+        </div>
+        <input id="note-title" name="title" class="title-input" type="text" maxlength="120" placeholder="Give your idea a title…" autocomplete="off" required>
+        <textarea id="note-content" name="content" rows="3" maxlength="10000" placeholder="Unfold your thought here. It doesn't have to be perfect." required></textarea>
+        <div id="composer-options" class="composer-options">
+          <fieldset class="rank-fieldset">
+            <legend>How important is it?</legend>
+            <div class="rank-picker" id="rank-picker" role="group" aria-label="Note rank">
+              <button type="button" data-rank="1" aria-label="Rank 1 of 5">1</button>
+              <button type="button" data-rank="2" aria-label="Rank 2 of 5">2</button>
+              <button type="button" data-rank="3" aria-label="Rank 3 of 5" class="selected" aria-pressed="true">3</button>
+              <button type="button" data-rank="4" aria-label="Rank 4 of 5">4</button>
+              <button type="button" data-rank="5" aria-label="Rank 5 of 5">5</button>
+            </div>
+            <span id="rank-description" class="rank-description">Worth remembering</span>
+          </fieldset>
+          <fieldset class="color-fieldset">
+            <legend>Pick a mood</legend>
+            <div class="color-picker" role="group" aria-label="Note color">
+              <button type="button" class="color-swatch butter selected" data-color="butter" aria-label="Butter yellow" aria-pressed="true"><svg><use href="#icon-check"/></svg></button>
+              <button type="button" class="color-swatch sage" data-color="sage" aria-label="Sage green" aria-pressed="false"><svg><use href="#icon-check"/></svg></button>
+              <button type="button" class="color-swatch rose" data-color="rose" aria-label="Dusty rose" aria-pressed="false"><svg><use href="#icon-check"/></svg></button>
+              <button type="button" class="color-swatch sky" data-color="sky" aria-label="Soft blue" aria-pressed="false"><svg><use href="#icon-check"/></svg></button>
+              <button type="button" class="color-swatch lilac" data-color="lilac" aria-label="Soft lilac" aria-pressed="false"><svg><use href="#icon-check"/></svg></button>
+            </div>
+          </fieldset>
+          <div class="form-submit-wrap">
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+            <button class="primary-button" type="submit"><span id="submit-label">Add note</span><svg><use href="#icon-arrow"/></svg></button>
+          </div>
+        </div>
+        <input id="note-rank" type="hidden" value="3">
+        <input id="note-color" type="hidden" value="butter">
+      </form>
+    </section>
+
+    <section class="notes-section" aria-labelledby="notes-heading">
+      <div class="notes-heading-row">
+        <div class="notes-title-wrap">
+          <h2 id="notes-heading">Your notes</h2>
+          <span id="note-count" class="note-count" aria-live="polite">0 notes</span>
+        </div>
+        <div class="notes-legend"><span class="legend-line"></span> Highest rank, right at the top.</div>
+      </div>
+
+      <div class="notes-toolbar">
+        <div class="search-wrap">
+          <svg><use href="#icon-search"/></svg>
+          <input id="note-search" type="search" placeholder="Find a note…" aria-label="Search notes" maxlength="120">
+        </div>
+        <div class="filter-wrap" role="group" aria-label="Filter notes by rank">
+          <button class="filter-button active" data-filter="all" aria-pressed="true">All notes</button>
+          <button class="filter-button" data-filter="5" aria-pressed="false"><span class="tiny-dot high"></span>Top rank</button>
+          <button class="filter-button" data-filter="1" aria-pressed="false"><span class="tiny-dot low"></span>Low rank</button>
+        </div>
+        <div class="sort-wrap">
+          <svg><use href="#icon-sort"/></svg>
+          <label class="sr-only" for="note-sort">Sort notes</label>
+          <select id="note-sort">
+            <option value="rank">Rank: high to low</option>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="title">Title: A to Z</option>
+          </select>
+          <svg class="select-chevron"><use href="#icon-chevron"/></svg>
+        </div>
+      </div>
+
+      <div id="loading-state" class="loading-state" aria-label="Loading notes">
+        <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+      </div>
+      <div id="notes-grid" class="notes-grid" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-illustration" aria-hidden="true"><span></span><svg><use href="#icon-spark"/></svg></div>
+        <h3 id="empty-title">A fresh page. All yours.</h3>
+        <p id="empty-copy">Your first note is only a thought away.</p>
+        <button id="empty-action" type="button" class="text-link">Write your first note <svg><use href="#icon-arrow"/></svg></button>
+      </div>
+      <noscript><p class="empty-state">Please enable JavaScript to create and manage your notes.</p></noscript>
+    </section>
+
+    <section class="rank-guide" aria-labelledby="rank-guide-title">
+      <div class="rank-guide-copy">
+        <div class="eyebrow"><span></span> A SIMPLE WAY TO FOCUS</div>
+        <h2 id="rank-guide-title">Not every thought needs<br><em>the same spotlight.</em></h2>
+        <p>Use ranks as gentle guideposts, not rules.<br>You can always change your mind.</p>
+      </div>
+      <div class="rank-scale">
+        <div class="rank-guide-item"><span class="rank-pill">5</span><div><h3>Front &amp; center</h3><p>Needs your attention now.</p></div></div>
+        <div class="rank-guide-item"><span class="rank-pill">4</span><div><h3>Keep it close</h3><p>Important, but not urgent.</p></div></div>
+        <div class="rank-guide-item"><span class="rank-pill">3</span><div><h3>Worth remembering</h3><p>A good thought for later.</p></div></div>
+        <div class="rank-guide-item"><span class="rank-pill">2</span><div><h3>On the back burner</h3><p>Something to revisit.</p></div></div>
+        <div class="rank-guide-item"><span class="rank-pill">1</span><div><h3>Just a little spark</h3><p>Save it for a rainy day.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>noted.</span></a>
+    <p>A small place for the things you don't want to forget.</p>
+    <span>Made for clearer minds <svg><use href="#icon-spark"/></svg></span>
+  </footer>
+
+  <dialog id="delete-dialog" class="delete-dialog" aria-labelledby="delete-heading">
+    <form method="dialog">
+      <span class="dialog-icon"><svg><use href="#icon-trash"/></svg></span>
+      <h2 id="delete-heading">Let this note go?</h2>
+      <p>It will be permanently removed from your collection. This can't be undone.</p>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary-button" formmethod="dialog">Keep note</button>
+        <button id="confirm-delete" value="confirm" class="danger-button" formmethod="dialog">Delete note</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <template id="note-template">
+    <article class="note-card">
+      <div class="note-card-top"><span class="card-rank"></span><div class="card-actions"><button class="edit-note icon-button" aria-label="Edit note" title="Edit note"><svg><use href="#icon-edit"/></svg></button><button class="delete-note icon-button" aria-label="Delete note" title="Delete note"><svg><use href="#icon-trash"/></svg></button></div></div>
+      <h3 class="card-title"></h3>
+      <p class="card-content"></p>
+      <div class="note-card-footer"><span class="card-date"></span><span class="card-rank-label"></span></div>
+    </article>
+  </template>
+</body>
+</html>
